@@ -45,18 +45,6 @@ a:hover {
     text-align: center;
 }
 
-/* Alinhamento da lista em products.html */
-.products-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.products-list li {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
 .products-list a {
     display: inline-block;
     margin-top: 8px;
@@ -138,7 +126,6 @@ a:hover {
 }
 
 /* botao voltar a pagina principal */
-
 .btn-voltar {
     position: absolute;
     left: 20px;
@@ -174,7 +161,6 @@ a:hover {
     opacity: 0.5;
     text-decoration: none;
 }
-
 
 .header {
     position: sticky;
@@ -235,25 +221,43 @@ main {
     padding: 20px;
 }
 
-/* ct 2 flex container */
-.products-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    justify-content: space-evenly;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: 10px;
+/* all 1 */
+@media print {
+    .header,
+    .footer {
+        display: none;
+    }
 }
 
-/* ct 3 flex items */
+/* all 2 */
+.footer {
+    padding: 20px;
+    background-color: #607D8B;
+}
+
+/* ct-tvs 1 a 5: grid container e grid items */
+.products-list,
+.products-list li {
+    display: grid;
+}
+
+.products-list {
+    list-style: none;
+    margin: 0;
+    padding: 20px;
+    gap: 10px 20px;
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-items: center;
+    align-items: stretch;
+    align-content: center;
+    overflow: hidden;
+}
+
 .product {
-    text-align: center;
     border: 1px solid #ccc;
-    flex-basis: 30%;
     padding: 10px;
+    text-align: center;
 }
 
 .product img {
@@ -262,6 +266,20 @@ main {
     object-fit: contain;
 }
 
+/* ct-tvs 6: media queries (tablet e celular) */
+@media (max-width: 1024px) {
+    .products-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .products-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animações */
 #products-title {
     animation: rotate 3s linear infinite;
 }
